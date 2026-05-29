@@ -1,0 +1,66 @@
+ /* home.css - estilos de la pagina de inicio */
+
+/* contenedor principal de la pagina */
+.home-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+/* seccion hero con titulo y boton de acceso */
+.home-hero {
+  text-align: center;
+  padding: 40px 20px;
+  margin-bottom: 30px;
+}
+
+/* titulo principal */
+.home-hero h1 {
+  color: #1e3a8a;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+/* subtitulo descriptivo */
+.home-subtitulo {
+  color: #6c757d;
+  font-size: 1.05rem;
+  margin-bottom: 24px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* boton de acceso al sistema */
+.home-btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 12px 28px;
+  font-size: 1rem;
+}
+
+/* grid de dos columnas para las tarjetas de informacion */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+/* grid de chips de valores */
+.valores-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* chip individual de cada valor institucional */
+.valor-chip {
+  background: #e0e7ff;
+  color: #1e3a8a;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}

@@ -1,0 +1,7 @@
+ /* donaciones-internas.css - estilos del modulo de donaciones internas */
+/* los estilos generales de tablas y formularios estan en app.css */
+
+/* espacio entre botones de editar y eliminar */
+.btn-ecosuenos-edit {
+  margin-right: 6px;
+}

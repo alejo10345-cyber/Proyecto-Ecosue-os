@@ -1,0 +1,92 @@
+<!-- donaciones-externas.html - gestion de donaciones externas -->
+
+<div class="page-container">
+
+  <!-- encabezado de la seccion -->
+  <div class="section-header">
+    <h2>Donaciones Externas</h2>
+  </div>
+
+  <!-- alerta de exito temporal -->
+  @if (mensajeExito) {
+    <div class="alert-exito">{{ mensajeExito }}</div>
+  }
+
+  <!-- boton para abrir formulario, oculto cuando el formulario esta visible -->
+  @if (!mostrarFormulario) {
+    <button class="btn-ecosuenos-primary" (click)="abrirFormularioNuevo()" style="margin-bottom:20px">
+      Registrar Donacion
+    </button>
+  }
+
+  <!-- formulario de registro o edicion de donacion -->
+  @if (mostrarFormulario) {
+    <div class="card-ecosuenos" style="margin-bottom:20px">
+      <h4 style="color:#1e3a8a; margin-bottom:16px">
+        {{ llaveEditando ? 'Editar Donacion' : 'Nueva Donacion Externa' }}
+      </h4>
+      <div class="form-ecosuenos">
+        <input type="text"  [(ngModel)]="nombreInput"       placeholder="Nombre del donante o empresa" />
+        <input type="email" [(ngModel)]="contactoInput"     placeholder="Correo de contacto" />
+        <input type="tel"   [(ngModel)]="telefonoInput"     placeholder="Telefono" />
+        <input type="text"  [(ngModel)]="tipoDonacionInput" placeholder="Tipo de donacion (ej: Ropa, Alimentos)" />
+        <input type="text"  [(ngModel)]="descripcionInput"  placeholder="Descripcion de los articulos" />
+        <input type="date"  [(ngModel)]="fechaInput" />
+        <!-- selector de estado con [(ngModel)] -->
+        <select [(ngModel)]="estadoInput">
+          <!-- @for recorre el array de estados definido en el componente -->
+          @for (estado of estados; track estado) {
+            <option [value]="estado">{{ estado }}</option>
+          }
+        </select>
+        <div style="display:flex; gap:10px">
+          <button class="btn-ecosuenos-primary" (click)="guardar()">Guardar</button>
+          <button class="btn-ecosuenos-danger"  (click)="cerrarFormulario()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- tabla de donaciones -->
+  @if (obtenerLlaves().length > 0) {
+    <div class="card-ecosuenos">
+      <table class="table-ecosuenos">
+        <thead>
+          <tr>
+            <th>Donante</th>
+            <th>Contacto</th>
+            <th>Tipo</th>
+            <th>Descripcion</th>
+            <th>Fecha</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (llave of obtenerLlaves(); track llave) {
+            <tr>
+              <td>{{ donaciones[llave].nombre }}</td>
+              <td>{{ donaciones[llave].contacto }}</td>
+              <td>{{ donaciones[llave].tipoDonacion }}</td>
+              <td>{{ donaciones[llave].descripcion }}</td>
+              <td>{{ donaciones[llave].fecha }}</td>
+              <!-- [class] aplica dinamicamente la clase del badge segun el estado -->
+              <td>
+                <span class="badge-estado" [class]="getBadgeClase(donaciones[llave].estado)">
+                  {{ donaciones[llave].estado }}
+                </span>
+              </td>
+              <td>
+                <button class="btn-ecosuenos-edit"   (click)="editarDonacion(llave)">Editar</button>
+                <button class="btn-ecosuenos-danger" (click)="eliminarDonacion(llave)">Eliminar</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <div class="empty-state">No hay donaciones externas registradas aun.</div>
+  }
+
+</div>

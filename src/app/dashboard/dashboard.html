@@ -1,0 +1,64 @@
+<!-- dashboard.html - panel principal del sistema -->
+
+<div class="page-container">
+
+  <!-- encabezado con titulo y boton de cerrar sesion -->
+  <div class="dashboard-header">
+    <div>
+      <h1>Panel de Control</h1>
+      <p>Bienvenido al sistema de gestion de la Fundacion Ecosuenos</p>
+    </div>
+    <!-- (click) llama a cerrarSesion() definido en dashboard.ts -->
+    <button class="btn-cerrar-sesion" (click)="cerrarSesion()">
+      Cerrar Sesion
+    </button>
+  </div>
+
+  <!-- tarjetas de resumen con los totales de cada seccion -->
+  <!-- routerLink navega a cada seccion sin recargar la pagina -->
+  <div class="dashboard-cards">
+
+    <a routerLink="/inventario" class="dash-card dash-card-azul">
+      <div class="dash-card-icono">INV</div>
+      <div>
+        <!-- interpolacion: muestra el valor de totalProductos del componente -->
+        <h3>{{ totalProductos }}</h3>
+        <p>Productos en Inventario</p>
+      </div>
+    </a>
+
+    <a routerLink="/donaciones-externas" class="dash-card dash-card-verde">
+      <div class="dash-card-icono">EXT</div>
+      <div>
+        <h3>{{ totalDonacionesExternas }}</h3>
+        <p>Donaciones Externas</p>
+      </div>
+    </a>
+
+    <a routerLink="/donaciones-internas" class="dash-card dash-card-morado">
+      <div class="dash-card-icono">INT</div>
+      <div>
+        <h3>{{ totalDonacionesInternas }}</h3>
+        <p>Donaciones Internas</p>
+      </div>
+    </a>
+
+    <a routerLink="/personal" class="dash-card dash-card-naranja">
+      <div class="dash-card-icono">PER</div>
+      <div>
+        <h3>Personal</h3>
+        <p>Equipo de trabajo</p>
+      </div>
+    </a>
+
+    <a routerLink="/ninos-actuales" class="dash-card dash-card-rosa">
+      <div class="dash-card-icono">NIN</div>
+      <div>
+        <h3>Ninos</h3>
+        <p>Ninos en la fundacion</p>
+      </div>
+    </a>
+
+  </div>
+
+</div>

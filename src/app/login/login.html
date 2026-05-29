@@ -1,0 +1,35 @@
+<!-- login.html - pantalla de inicio de sesion -->
+
+<div class="page-container">
+  <div class="login-card">
+
+    <!-- titulo del sistema -->
+    <h2>Sistema Ecosuenos</h2>
+    <p class="login-subtitulo">Ingresa tu contrasena para acceder al sistema</p>
+
+    <!-- input de contrasena con two-way binding [(ngModel)] -->
+    <!-- [(ngModel)] sincroniza automaticamente el valor con la variable password -->
+    <!-- (keyup.enter) permite entrar presionando la tecla Enter -->
+    <input
+      type="password"
+      [(ngModel)]="password"
+      placeholder="Contrasena"
+      class="login-input"
+      (keyup.enter)="entrar()"
+    />
+
+    <!-- boton que llama a la funcion entrar() del componente -->
+    <button class="btn-ecosuenos-primary login-btn" (click)="entrar()">
+      Ingresar
+    </button>
+
+    <!-- mensaje de error: solo visible cuando error es true -->
+    <!-- @if es la directiva moderna de Angular para mostrar contenido condicionalmente -->
+    @if (error) {
+      <div class="login-error">
+        Contrasena incorrecta. Intenta de nuevo.
+      </div>
+    }
+
+  </div>
+</div>

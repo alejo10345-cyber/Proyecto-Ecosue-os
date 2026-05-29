@@ -1,0 +1,21 @@
+<div class="personal-container">
+  <h2>👥 Personal</h2>
+  @for (p of personal; track p.nombre) {
+    <div class="persona-card">
+      <div class="card-header">
+        <span class="nombre">👤 {{ p.nombre }}</span>
+        <span class="fecha">📅 {{ p.fecha }}</span>
+      </div>
+      <div class="card-body">
+        <div class="info email">📧 EMAIL<br><strong>{{ p.email }}</strong></div>
+        <div class="info telefono">📞 TELÉFONO<br><strong>{{ p.telefono }}</strong></div>
+        <div class="info direccion">📍 DIRECCIÓN<br><strong>{{ p.direccion }}</strong></div>
+        <div class="info cargo">💼 CARGO<br><strong>{{ p.cargo }}</strong></div>
+      </div>
+      <div class="card-footer">
+        <button class="btn editar">✏ Editar</button>
+        <button class="btn eliminar">🗑 Eliminar</button>
+      </div>
+    </div>
+  }
+</div>

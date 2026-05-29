@@ -1,0 +1,17 @@
+<nav class="navbar">
+  <div class="navbar-brand">
+    <span class="logo">🌿</span>
+    <strong>Fundación Ecosueños</strong>
+  </div>
+  <div class="search-bar">
+    <input type="text" placeholder="Busca aquí lo que necesitas..." [(ngModel)]="busqueda"/>
+    <button class="btn-search">🔍</button>
+  </div>
+  <ul class="navbar-links">
+    <li><a routerLink="/inventario" routerLinkActive="active">Inventario</a></li>
+    <li><a routerLink="/donaciones-externas" routerLinkActive="active">Donaciones Externas</a></li>
+    <li><a routerLink="/donaciones-internas" routerLinkActive="active">Donaciones Internas</a></li>
+    <li><a routerLink="/personal" routerLinkActive="active">Personal</a></li>
+    <li><a routerLink="/chicos" routerLinkActive="active">Niños Actuales</a></li>
+  </ul>
+</nav>

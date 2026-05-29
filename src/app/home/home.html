@@ -1,0 +1,53 @@
+<!-- home.html - pagina de inicio con informacion institucional de la fundacion -->
+
+<div class="home-container">
+
+  <!-- seccion principal con nombre y boton de acceso -->
+  <div class="home-hero">
+    <h1>Fundacion Ecosuenos</h1>
+    <p class="home-subtitulo">
+      Protegiendo los derechos de ninos y adolescentes vulnerables en Bogota
+    </p>
+    <!-- routerLink navega a /login sin recargar la pagina, comportamiento SPA -->
+    <a routerLink="/login" class="btn-ecosuenos-primary home-btn">
+      Acceder al Sistema
+    </a>
+  </div>
+
+  <!-- grid de dos tarjetas con informacion de la fundacion -->
+  <div class="home-grid">
+
+    <div class="card-ecosuenos">
+      <h3>Quienes somos</h3>
+      <p>
+        Sonia Camacho es la directora de la Fundacion Ecosuenos. Con un compromiso
+        y dedicacion ejemplares, lidera proyectos enfocados en proteger los derechos
+        de ninos y adolescentes vulnerables y promover su desarrollo integral.
+      </p>
+    </div>
+
+    <div class="card-ecosuenos">
+      <h3>Nuestra ubicacion y mision</h3>
+      <p>
+        Ubicada en Carrera 16D 160-39, Bogota. Es un internado que ofrece proteccion
+        a ninos, ninas y adolescentes cuyas areas de derecho han sido vulneradas.
+        Regida por normas del ICBF y financiada con donaciones de particulares,
+        empresas y familias.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- seccion de valores institucionales -->
+  <div class="card-ecosuenos">
+    <h3>Valores de nuestra Fundacion</h3>
+    <div class="valores-grid">
+      <!-- @for recorre el array de valores definido en home.ts -->
+      <!-- track valor le indica a Angular como identificar cada elemento -->
+      @for (valor of valores; track valor) {
+        <div class="valor-chip">{{ valor }}</div>
+      }
+    </div>
+  </div>
+
+</div>

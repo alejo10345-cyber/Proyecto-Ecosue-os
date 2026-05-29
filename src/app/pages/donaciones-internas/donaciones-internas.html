@@ -1,0 +1,22 @@
+<div class="don-container">
+  <h2>🎁 Donaciones Internas</h2>
+  @for (d of donaciones; track d.nombre) {
+    <div class="donacion-card">
+      <div class="card-header">
+        <span class="nombre">👤 {{ d.nombre }}</span>
+        <span class="fecha">📅 {{ d.fecha }}</span>
+      </div>
+      <div class="card-body">
+        <div class="info email">📧 EMAIL<br><strong>{{ d.email }}</strong></div>
+        <div class="info telefono">📞 TELÉFONO<br><strong>{{ d.telefono }}</strong></div>
+        <div class="info direccion">📍 DIRECCIÓN<br><strong>{{ d.direccion }}</strong></div>
+        <div class="info desc">📦 QUÉ DONAREMOS<br><strong>{{ d.descripcion }}</strong></div>
+      </div>
+      <div class="card-footer">
+        <span class="estado">⚡ Estado: <span class="badge-estado">{{ d.estado }}</span></span>
+        <button class="btn editar">✏ Editar</button>
+        <button class="btn eliminar">🗑 Eliminar</button>
+      </div>
+    </div>
+  }
+</div>

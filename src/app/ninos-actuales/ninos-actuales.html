@@ -1,0 +1,78 @@
+<!-- ninos-actuales.html - gestion de los ninos registrados en la fundacion -->
+
+<div class="page-container">
+
+  <!-- encabezado de la seccion -->
+  <div class="section-header">
+    <h2>Ninos Actuales</h2>
+  </div>
+
+  <!-- alerta de exito temporal -->
+  @if (mensajeExito) {
+    <div class="alert-exito">{{ mensajeExito }}</div>
+  }
+
+  <!-- boton para abrir formulario -->
+  @if (!mostrarFormulario) {
+    <button class="btn-ecosuenos-primary" (click)="abrirFormularioNuevo()" style="margin-bottom:20px">
+      Registrar Nino
+    </button>
+  }
+
+  <!-- formulario de registro o edicion -->
+  @if (mostrarFormulario) {
+    <div class="card-ecosuenos" style="margin-bottom:20px">
+      <h4 style="color:#1e3a8a; margin-bottom:16px">
+        {{ llaveEditando ? 'Editar Registro' : 'Nuevo Nino' }}
+      </h4>
+      <div class="form-ecosuenos">
+        <input type="text"   [(ngModel)]="nombreInput"        placeholder="Nombre completo" />
+        <input type="number" [(ngModel)]="edadInput"          placeholder="Edad en anos" min="0" max="18" />
+        <input type="text"   [(ngModel)]="cursoInput"         placeholder="Grado escolar (ej: 5to primaria)" />
+        <input type="date"   [(ngModel)]="fechaIngresoInput" />
+        <input type="text"   [(ngModel)]="observacionesInput" placeholder="Observaciones o notas adicionales" />
+        <div style="display:flex; gap:10px">
+          <button class="btn-ecosuenos-primary" (click)="guardar()">Guardar</button>
+          <button class="btn-ecosuenos-danger"  (click)="cerrarFormulario()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- tabla de ninos registrados -->
+  @if (obtenerLlaves().length > 0) {
+    <div class="card-ecosuenos">
+      <table class="table-ecosuenos">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Edad</th>
+            <th>Curso</th>
+            <th>Fecha Ingreso</th>
+            <th>Observaciones</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- @for recorre las llaves del objeto de ninos -->
+          @for (llave of obtenerLlaves(); track llave) {
+            <tr>
+              <td>{{ ninos[llave].nombre }}</td>
+              <td>{{ ninos[llave].edad }} anos</td>
+              <td>{{ ninos[llave].curso }}</td>
+              <td>{{ ninos[llave].fechaIngreso }}</td>
+              <td>{{ ninos[llave].observaciones }}</td>
+              <td>
+                <button class="btn-ecosuenos-edit"   (click)="editarNino(llave)">Editar</button>
+                <button class="btn-ecosuenos-danger" (click)="eliminarNino(llave)">Eliminar</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <div class="empty-state">No hay ninos registrados aun.</div>
+  }
+
+</div>

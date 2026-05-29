@@ -1,0 +1,91 @@
+ /* dashboard.css - estilos del panel de control */
+
+/* encabezado con titulo y boton cerrar sesion */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+/* titulo del dashboard */
+.dashboard-header h1 {
+  color: #1e3a8a;
+  font-size: 1.8rem;
+  margin: 0 0 6px 0;
+}
+
+/* subtitulo del dashboard */
+.dashboard-header p {
+  color: #6c757d;
+  margin: 0;
+}
+
+/* boton de cerrar sesion */
+.btn-cerrar-sesion {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.btn-cerrar-sesion:hover {
+  background: #b02a37;
+}
+
+/* grid de tarjetas de resumen */
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+/* tarjeta individual del dashboard */
+.dash-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: white;
+  transition: transform 0.2s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.dash-card:hover {
+  transform: translateY(-4px);
+}
+
+/* etiqueta corta del icono de cada tarjeta */
+.dash-card-icono {
+  font-size: 0.8rem;
+  font-weight: bold;
+  background: rgba(255,255,255,0.2);
+  padding: 8px;
+  border-radius: 8px;
+}
+
+/* numero grande del contador */
+.dash-card h3 {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin: 0 0 4px 0;
+}
+
+/* descripcion de la tarjeta */
+.dash-card p {
+  font-size: 0.85rem;
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* colores de cada tarjeta */
+.dash-card-azul   { background: #1e3a8a; }
+.dash-card-verde  { background: #1a6b2f; }
+.dash-card-morado { background: #5a0f99; }
+.dash-card-naranja{ background: #b85c00; }
+.dash-card-rosa   { background: #9c0a5c; }

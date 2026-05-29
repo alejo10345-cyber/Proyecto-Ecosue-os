@@ -1,0 +1,102 @@
+<!-- inventario.html - plantilla del componente de inventario -->
+<!-- muestra la lista de productos y el formulario de agregar o editar -->
+
+<div class="page-container">
+
+  <!-- encabezado de la seccion -->
+  <div class="section-header">
+    <h2>Inventario de Productos</h2>
+  </div>
+
+  <!-- alerta de exito: solo visible cuando mensajeExito tiene contenido -->
+  @if (mensajeExito) {
+    <div class="alert-exito">{{ mensajeExito }}</div>
+  }
+
+  <!-- boton para abrir el formulario de agregar, oculto cuando el formulario esta abierto -->
+  @if (!mostrarFormulario) {
+    <button class="btn-ecosuenos-primary" (click)="abrirFormularioNuevo()" style="margin-bottom:20px">
+      Agregar Producto
+    </button>
+  }
+
+  <!-- formulario de agregar o editar producto -->
+  <!-- @if controla su visibilidad segun la variable mostrarFormulario -->
+  @if (mostrarFormulario) {
+    <div class="card-ecosuenos" style="max-width:500px; margin-bottom:20px">
+
+      <!-- el titulo cambia segun si estamos editando o agregando -->
+      <h4 style="color:#1e3a8a; margin-bottom:16px">
+        {{ llaveEditando ? 'Editar Producto' : 'Agregar Producto' }}
+      </h4>
+
+      <!-- formulario con two-way binding [(ngModel)] en cada campo -->
+      <div class="form-ecosuenos">
+        <input
+          type="text"
+          [(ngModel)]="nombreInput"
+          placeholder="Nombre del producto"
+        />
+        <input
+          type="number"
+          [(ngModel)]="cantidadInput"
+          placeholder="Cantidad en inventario"
+          min="0"
+        />
+        <div style="display:flex; gap:10px">
+          <button class="btn-ecosuenos-primary" (click)="guardar()">
+            Guardar
+          </button>
+          <button class="btn-ecosuenos-danger" (click)="cerrarFormulario()">
+            Cancelar
+          </button>
+        </div>
+      </div>
+
+    </div>
+  }
+
+  <!-- tabla de productos: visible cuando hay al menos un producto -->
+  @if (obtenerLlaves().length > 0) {
+    <div class="card-ecosuenos">
+      <table class="table-ecosuenos">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- @for recorre las llaves del objeto de productos -->
+          @for (llave of obtenerLlaves(); track llave) {
+            <tr>
+              <!-- interpolacion: muestra nombre y cantidad del producto -->
+              <td>{{ productos[llave].nombre }}</td>
+              <!-- property binding: aplica clase CSS segun la cantidad -->
+              <td [class]="getCantidadClase(productos[llave].cantidad)">
+                {{ productos[llave].cantidad }}
+              </td>
+              <td>
+                <!-- (click) llama a editarProducto pasando la llave del producto -->
+                <button class="btn-ecosuenos-edit" (click)="editarProducto(llave)">
+                  Editar
+                </button>
+                <!-- (click) llama a eliminarProducto pasando la llave del producto -->
+                <button class="btn-ecosuenos-danger" (click)="eliminarProducto(llave)">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <!-- mensaje cuando no hay productos registrados -->
+    <div class="empty-state">
+      No hay productos registrados aun. Agrega el primero.
+    </div>
+  }
+
+</div>

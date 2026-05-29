@@ -1,0 +1,31 @@
+<!-- app.html - plantilla del componente raiz -->
+<!-- contiene la barra de navegacion que se ve en todas las paginas -->
+
+<nav class="navbar-ecosuenos">
+
+  <!-- logo y nombre de la fundacion -->
+  <a class="navbar-brand-custom" routerLink="/home">
+    <span>Fundacion Ecosuenos</span>
+  </a>
+
+  <!-- enlaces visibles solo cuando el usuario esta logueado -->
+  @if (sesion.estaLogueado) {
+    <div class="navbar-links">
+      <a routerLink="/inventario"          routerLinkActive="active">Inventario</a>
+      <a routerLink="/donaciones-externas" routerLinkActive="active">Don. Externas</a>
+      <a routerLink="/donaciones-internas" routerLinkActive="active">Don. Internas</a>
+      <a routerLink="/personal"            routerLinkActive="active">Personal</a>
+      <a routerLink="/ninos-actuales"      routerLinkActive="active">Ninos</a>
+      <a routerLink="/dashboard"           routerLinkActive="active">Dashboard</a>
+    </div>
+  } @else {
+    <!-- si NO esta logueado solo muestra el boton de ingresar -->
+    <div class="navbar-links">
+      <a routerLink="/login" routerLinkActive="active">Ingresar</a>
+    </div>
+  }
+
+</nav>
+
+<!-- router-outlet: Angular carga aqui el componente de la ruta activa -->
+<router-outlet></router-outlet>

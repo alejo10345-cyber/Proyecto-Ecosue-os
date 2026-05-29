@@ -1,0 +1,207 @@
+ /* app.css - estilos de la barra de navegacion principal */
+
+/* barra de navegacion fija en la parte superior */
+.navbar-ecosuenos {
+  background: #1e3a8a;
+  padding: 0.5rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* logo y nombre de la fundacion en la barra */
+.navbar-brand-custom {
+  color: white;
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+/* contenedor de los botones de navegacion */
+.navbar-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* cada enlace individual del menu */
+.navbar-links a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+/* efecto hover y enlace activo */
+.navbar-links a:hover,
+.navbar-links a.active {
+  background: rgba(255,255,255,0.2);
+}
+
+/* estilos globales para todas las paginas */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f4f8;
+  color: #1e3a5f;
+  margin: 0;
+}
+
+/* contenedor principal reutilizable en todas las paginas */
+.page-container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* tarjeta blanca reutilizable en todas las paginas */
+.card-ecosuenos {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+/* encabezado de cada seccion con titulo */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #1e3a8a;
+}
+
+.section-header h2 {
+  color: #1e3a8a;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+/* tabla reutilizable en inventario, donaciones, personal y ninos */
+.table-ecosuenos {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-ecosuenos th {
+  background: #1e3a8a;
+  color: white;
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+.table-ecosuenos td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #e0e7ff;
+  font-size: 0.9rem;
+}
+
+.table-ecosuenos tr:hover td {
+  background: #f0f4ff;
+}
+
+/* botones reutilizables en toda la app */
+.btn-ecosuenos-primary {
+  background: #1e3a8a;
+  color: white;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.btn-ecosuenos-primary:hover {
+  background: #1e5f8a;
+}
+
+.btn-ecosuenos-danger {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.btn-ecosuenos-edit {
+  background: #0d6efd;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  margin-right: 6px;
+}
+
+/* formularios reutilizables en toda la app */
+.form-ecosuenos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 500px;
+}
+
+.form-ecosuenos input,
+.form-ecosuenos select {
+  padding: 10px 14px;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.form-ecosuenos input:focus,
+.form-ecosuenos select:focus {
+  border-color: #1e3a8a;
+}
+
+/* mensaje cuando no hay datos registrados */
+.empty-state {
+  text-align: center;
+  color: #6c757d;
+  padding: 40px 20px;
+  font-style: italic;
+}
+
+/* alerta verde de operacion exitosa */
+.alert-exito {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+
+/* badges de estado para donaciones */
+.badge-estado {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.badge-pendiente  { background: #ffc107; color: #333; }
+.badge-aprobado   { background: #28a745; color: white; }
+.badge-recibido   { background: #17a2b8; color: white; }
+.badge-rechazado  { background: #dc3545; color: white; }
+.badge-entregado  { background: #6c757d; color: white; }
+.badge-programado { background: #6610f2; color: white; }
+
+/* colores del indicador de cantidad en inventario */
+.cantidad-cero   { color: #dc3545; font-weight: bold; }
+.cantidad-baja   { color: #fd7e14; font-weight: bold; }
+.cantidad-normal { color: #28a745; font-weight: bold; }

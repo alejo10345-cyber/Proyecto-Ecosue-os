@@ -1,0 +1,74 @@
+<!-- personal.html - gestion del personal de la fundacion -->
+
+<div class="page-container">
+
+  <!-- encabezado de la seccion -->
+  <div class="section-header">
+    <h2>Personal de la Fundacion</h2>
+  </div>
+
+  <!-- alerta de exito temporal -->
+  @if (mensajeExito) {
+    <div class="alert-exito">{{ mensajeExito }}</div>
+  }
+
+  <!-- boton para abrir formulario -->
+  @if (!mostrarFormulario) {
+    <button class="btn-ecosuenos-primary" (click)="abrirFormularioNuevo()" style="margin-bottom:20px">
+      Agregar Personal
+    </button>
+  }
+
+  <!-- formulario de registro o edicion -->
+  @if (mostrarFormulario) {
+    <div class="card-ecosuenos" style="margin-bottom:20px">
+      <h4 style="color:#1e3a8a; margin-bottom:16px">
+        {{ llaveEditando ? 'Editar Personal' : 'Nuevo Miembro' }}
+      </h4>
+      <div class="form-ecosuenos">
+        <input type="text"  [(ngModel)]="nombreInput"   placeholder="Nombre completo" />
+        <input type="text"  [(ngModel)]="cargoInput"    placeholder="Cargo o rol (ej: Educadora)" />
+        <input type="email" [(ngModel)]="correoInput"   placeholder="Correo electronico" />
+        <input type="tel"   [(ngModel)]="telefonoInput" placeholder="Telefono" />
+        <div style="display:flex; gap:10px">
+          <button class="btn-ecosuenos-primary" (click)="guardar()">Guardar</button>
+          <button class="btn-ecosuenos-danger"  (click)="cerrarFormulario()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- tabla del personal -->
+  @if (obtenerLlaves().length > 0) {
+    <div class="card-ecosuenos">
+      <table class="table-ecosuenos">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Cargo</th>
+            <th>Correo</th>
+            <th>Telefono</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (llave of obtenerLlaves(); track llave) {
+            <tr>
+              <td>{{ personal[llave].nombre }}</td>
+              <td>{{ personal[llave].cargo }}</td>
+              <td>{{ personal[llave].correo }}</td>
+              <td>{{ personal[llave].telefono }}</td>
+              <td>
+                <button class="btn-ecosuenos-edit"   (click)="editarPersonal(llave)">Editar</button>
+                <button class="btn-ecosuenos-danger" (click)="eliminarPersonal(llave)">Eliminar</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <div class="empty-state">No hay personal registrado aun.</div>
+  }
+
+</div>

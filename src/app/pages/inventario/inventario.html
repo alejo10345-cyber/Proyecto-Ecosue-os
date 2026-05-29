@@ -1,0 +1,16 @@
+<div class="inv-container">
+  <h2>📦 Inventario Actual</h2>
+  @for (p of productos; track p.nombre) {
+    <div class="producto">
+      <span class="nombre">{{ p.nombre }}</span>
+      <span class="badge-cantidad">{{ p.cantidad }} unidades</span>
+      <div class="acciones">
+        <button class="btn agregar">+ Agregar</button>
+        <button class="btn quitar">— Quitar</button>
+        <button class="btn editar">✏ Editar</button>
+        <button class="btn eliminar">🗑 Eliminar</button>
+      </div>
+    </div>
+  }
+  <button class="btn-nuevo">+ Agregar Producto Nuevo</button>
+</div>

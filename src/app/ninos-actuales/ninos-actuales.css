@@ -1,0 +1,7 @@
+ /* ninos-actuales.css - estilos del modulo de ninos actuales */
+/* los estilos generales de tablas y formularios estan en app.css */
+
+/* espacio entre botones de editar y eliminar */
+.btn-ecosuenos-edit {
+  margin-right: 6px;
+}
